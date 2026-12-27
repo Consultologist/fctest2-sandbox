@@ -1,0 +1,86 @@
+# factoryctl's config for the fctest2 build: the source for /etc/factoryctl/builds/fctest2.toml.
+#
+# The second test build, beside fctest on the same server (factoryctl 0.4.0: several builds, one
+# running at a time). This copy is only the source: factoryctl reads the root-owned copy on the
+# build server, never this one. Install it (after filling in <owner-login> and <session-account>)
+# with:
+#
+#   sudo factoryctl init config file fctest2 factoryctl/fctest2.toml
+#
+# Then approve each area's plan, once it is merged into main (it fills in [areas.plans]):
+#
+#   sudo factoryctl add plan fctest2 01 docs/plans/area-01.md
+#
+# It holds no secret: the tokens and keys go into /etc/factoryctl/credentials/fctest2/ on the server.
+format = 3
+
+[accounts]
+build = { user = "fctest2-build", home = "/home/fctest2-build" }
+driver = { user = "fctest2-driver", home = "/home/fctest2-driver" }
+
+[build]
+title = "factoryctl second test build"
+repository = "Consultologist/fctest2-sandbox"
+checkout = "/home/fctest2-build/Projects/fctest2-sandbox"
+deploy_key = "sandbox2"
+worktrees = "/home/fctest2-build/Projects/fctest2-sandbox-worktrees"
+base_branch = "main"
+stop_on_base_change = true
+runbook = "docs/BUILD-RUNBOOK.md"
+
+[areas]
+ids = ["01"]
+issue_title_prefix = "fctest2 build, area {area}:"
+issues_by = "owner"
+plans_by = "owner"
+stop_on_plan_change = true
+
+# Filled in by `add plan`; only an unbuilt area needs an entry.
+[areas.plans]
+
+[labels]
+needs_decision = "needs-decision"
+
+[gate]
+owner = "<owner-login>"
+session_account = "<session-account>"
+required_checks = ["test"]
+accepted_conclusions = ["success", "skipped", "neutral"]
+merge_method = "merge"
+check_minutes = 30
+
+[tamper]
+folder_links = "refuse"
+submodules = "refuse"
+
+[protected]
+extra = []
+
+[guard]
+forbid_commands = []
+plugins = []
+skills_refused = []
+
+[sessions]
+max_sessions = 2
+wait_minutes = 30
+limit_wait_hours = 24
+claude_args = []
+effort = "medium"
+claude_version = "2.1.330"
+stop_on_skill_choice = false
+
+[home]
+binds = ["/home/fctest2-build/Projects"]
+read_only_binds = {}
+
+[content_repositories]
+
+[notify]
+method = "none"
+
+[doctor]
+checks = []
+
+[paths]
+state = "/home/fctest2-driver/.local/state/factoryctl"
