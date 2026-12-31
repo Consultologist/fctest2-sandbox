@@ -8,6 +8,10 @@ You are a Claude Code session started by factoryctl on the build server. The pro
 
 **A farewell, in the second build.** Add `src/farewell.sh <name>`, printing `Goodbye, <name>!`, with its cases in `tests/test.sh`. The plan lists the checks to make first.
 
+### Area 02
+
+**A welcome, after the reinstall.** Add `src/welcome.sh`, built on `src/greeting.sh`, with its test cases. The plan lists the checks to make first.
+
 ## Names
 
 | Thing | Name |
