@@ -29,7 +29,7 @@ stop_on_base_change = true
 runbook = "docs/BUILD-RUNBOOK.md"
 
 [areas]
-ids = ["01"]
+ids = ["01", "02"]
 issue_title_prefix = "fctest2 build, area {area}:"
 issues_by = "owner"
 plans_by = "owner"
